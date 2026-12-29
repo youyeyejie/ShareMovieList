@@ -101,7 +101,7 @@ function movieDescription(movie, className){
 }
 function card(m,index,inAlbum=false){
   const pose=photoPose(index,inAlbum,m.id)+';--pin-color:'+pinColor(m.createdBy);
-  const landscape=m.type==='anime'||m.type==='tv';
+  const landscape=!inAlbum&&(m.type==='anime'||m.type==='tv');
   const watching=!m.watched && m.watching===true;
   const watchingButton=m.watched?'':`<button class="watch-button watching-button" type="button" aria-pressed="${watching}" data-watching="${escape(m.id)}">${watchingAction()}</button>`;
   return `<article class="photo${landscape?' photo-wide':''}${safeCoverUrl(m.cover)?'':' memo'}${inAlbum?' album-photo':''}" data-movie-id="${escape(m.id)}" style="${pose}">${inAlbum?'':`<button class="pushpin" type="button" aria-label="移动《${escape(m.title||'未命名作品')}》" title="触屏拖动图钉，鼠标可拖动整张卡片；方向键微调，Home 复位"></button>`}<button class="photo-open" data-open="${escape(m.id)}" aria-label="查看${escape(m.title||'未命名作品')}">${safeCoverUrl(m.cover)?`<img class="photo-image" src="${escape(safeCoverUrl(m.cover))}" alt="${escape(m.title||'未命名作品')}封面" loading="lazy" referrerpolicy="no-referrer">`:''}<div class="photo-info"><h3>${escape(m.title||'未命名作品')}</h3><div class="photo-meta"><span>${escape(m.year)}${m.year?' · ':''}${types[m.type]||'其他'}</span>${m.rating!==''&&m.rating!=null?`<span class="rating">★ ${escape(m.rating)} ${escape(m.ratingSource)}</span>`:''}</div>${movieDescription(m,'photo-note')}</div></button><div class="photo-bottom"><span class="creator" title="${escape(m.createdBy||'未记录添加者')}">${escape(m.createdBy||'未记录添加者')}</span><div class="photo-actions">${watchingButton}<button class="watch-button" data-watch="${escape(m.id)}">${watchAction(m.watched)}</button></div></div></article>`;
